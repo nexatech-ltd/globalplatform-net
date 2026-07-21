@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Port of GlobalPlatformPro (LGPL-3.0) + capfile (MIT): the derivative work is LGPL-3.0. -->
+    <PackageLicenseExpression>LGPL-3.0-only</PackageLicenseExpression>
+    <PackageId>NexaTech.GlobalPlatform</PackageId>
+    <Authors>NexaTech</Authors>
+    <Description>GlobalPlatform smart-card provisioning for .NET: SCP01/02/03 secure channels, CAP file loading, applet install/delete, key rotation, card registry and CPLC. A C# port of GlobalPlatformPro.</Description>
+    <PackageProjectUrl>https://github.com/nexatech-ltd/globalplatform-net</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nexatech-ltd/globalplatform-net</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>globalplatform;smartcard;javacard;scp02;scp03;apdu;pcsc;card-personalization</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NexaTech.GlobalPlatform.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dorssel.Security.Cryptography.AesExtra" Version="2.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\COPYING;..\..\COPYING.LESSER;..\..\NOTICE.md;..\..\README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

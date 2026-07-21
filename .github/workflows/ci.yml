@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # The library is pure managed code — prove it everywhere, not just on Windows.
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore NexaTech.GlobalPlatform.slnx
+      - name: Build
+        run: dotnet build NexaTech.GlobalPlatform.slnx -c Release --no-restore
+      - name: Test
+        run: dotnet test tests/NexaTech.GlobalPlatform.Tests -c Release --no-build --logger "trx"

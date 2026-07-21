@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/NexaTech.GlobalPlatform/NexaTech.GlobalPlatform.csproj" />
+  <Project Path="tests/NexaTech.GlobalPlatform.Tests/NexaTech.GlobalPlatform.Tests.csproj" />
+</Solution>
